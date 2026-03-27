@@ -9,6 +9,8 @@ npm install
 npm run playwright:install
 ```
 
+You must run `playwright:install` before `npm run dev` or E2E tests; otherwise Playwright will error with **Executable doesn't exist** for `chromium` / `chromium_headless_shell`. The download must match this repo’s `playwright-core` revision (see `node_modules/playwright-core/browsers.json`), not another Playwright install on your machine.
+
 `playwright` is pinned to the same minor line as `rebrowser-playwright` so the Playwright CLI (transform loaders + browser install) matches the patched runtime. E2E runs through the **rebrowser** CLI so tests use the patched stack.
 
 `package.json` includes an **`overrides`** entry so `playwright-core` resolves to `rebrowser-playwright-core` where possible. `playwright-extra` can still introduce a second type copy; `launchBrowser` uses a narrow cast so the public API stays typed as `rebrowser-playwright`’s `Browser`.

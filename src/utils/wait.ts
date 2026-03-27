@@ -4,6 +4,11 @@ export function sleep(ms: number): Promise<void> {
   });
 }
 
+export function randomDelay(minMs: number, maxMs: number): Promise<void> {
+  const ms = minMs + Math.floor(Math.random() * (maxMs - minMs + 1));
+  return sleep(ms);
+}
+
 export async function waitUntil(
   predicate: () => boolean | Promise<boolean>,
   options: { timeoutMs: number; intervalMs?: number } = { timeoutMs: 10_000 },

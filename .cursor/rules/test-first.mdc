@@ -1,0 +1,17 @@
+---
+description: Require unit tests before new or changed production code in src
+globs: src/**/*.ts
+alwaysApply: false
+---
+
+# Test-first (Vitest)
+
+Before adding or materially changing behavior under `src/`:
+
+1. **Define behavior** in one or two sentences (inputs, outputs, failure modes).
+2. **Add or update** a matching test under `tests/unit/` (`*.test.ts`). Prefer pure helpers and small seams so tests stay fast and deterministic.
+3. **Run** `npm run test` (or `npm run test:watch`) and confirm the new test fails for the right reason if implementation is not done yet.
+4. **Implement** the smallest change that makes tests pass.
+5. **Refactor** only with tests green.
+
+Skip E2E (`tests/e2e/`) for this rule unless the task is explicitly about browser flows.

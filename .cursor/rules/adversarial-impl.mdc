@@ -1,0 +1,17 @@
+---
+description: Adversarial self-review after implementing changes in src
+globs: src/**/*.ts
+alwaysApply: false
+---
+
+# Adversarial implementation review
+
+After implementing or changing code under `src/`, briefly check:
+
+- **Failures:** Are errors handled or propagated clearly? Any silent catches?
+- **Timing:** Race conditions, missing awaits, or brittle sleeps?
+- **Automation footprint:** Unnecessary fingerprints, static viewports, or obvious bot signals where configurability is cheap?
+- **Simplicity:** Does the change stay within KISS / YAGNI?
+- **Config:** Should any magic string or threshold live in env or shared config?
+
+If something fails this pass, fix it before considering the task done.

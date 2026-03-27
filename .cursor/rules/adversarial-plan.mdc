@@ -1,0 +1,16 @@
+---
+description: Adversarial review before executing a plan or large refactor
+globs: .cursor/plans/**/*.md
+alwaysApply: false
+---
+
+# Adversarial plan review
+
+When proposing or following a multi-step plan (including this file’s own topic), briefly answer:
+
+- **Edge cases:** What failure modes, data, or environments does the plan ignore?
+- **Simpler path:** What is the smallest change that still meets the goal (KISS / YAGNI)?
+- **Assumptions:** What dependencies, versions, or external systems could invalidate the plan?
+- **Over-engineering:** Is anything specified that is not required for the stated outcome?
+
+Document mitigations or scope cuts before writing code. If the plan cannot survive this pass, revise the plan first.
